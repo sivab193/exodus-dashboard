@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Exodus Crypto Dashboard
+
+A premium, minimalist personal crypto portfolio dashboard built with **Next.js 15**, **TailwindCSS**, and **shadcn/ui**. This dashboard runs entirely on the frontend and fetches real-time data from the CoinGecko public API.
+
+![Dashboard Preview](https://raw.githubusercontent.com/your-username/exodus-dashboard/main/preview.png)
+
+## Features
+
+- **Real-Time Prices**: Live updates directly from CoinGecko API.
+- **Portfolio Summary**: Total value, asset count, and last refresh time.
+- **Asset Table**: Detailed breakdown of token balances, current prices, and individual values.
+- **Allocation Chart**: Visual breakdown of your portfolio distribution using Recharts.
+- **Micro-Animations**: Smooth interactions with Framer Motion (optional/built-in) and Lucide icons.
+- **Dark Mode Default**: Clean financial dashboard aesthetic.
+
+## Tech Stack
+
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **Language**: TypeScript
+- **Styling**: TailwindCSS
+- **UI Components**: shadcn/ui
+- **Charts**: Recharts
+- **Data Fetching**: SWR (Auto-refresh every 60s)
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/exodus-dashboard.git
+cd exodus-dashboard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configure your portfolio
+Edit `config/portfolio.ts` and add your holdings:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```typescript
+export const portfolio = [
+  { id: "bitcoin", symbol: "BTC", amount: 0.12 },
+  { id: "ethereum", symbol: "ETH", amount: 1.5 },
+  // ...
+]
+```
+*Note: `id` must match the [CoinGecko Coin ID](https://www.coingecko.com/en/api/documentation).*
 
-## Learn More
+### 4. Run locally
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration & Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment Variables
+This app works out-of-the-box using CoinGecko's public rate-limited API. To avoid rate limits, you can add an API key:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Description | Requirement |
+|----------|-------------|-------------|
+| `NEXT_PUBLIC_COINGECKO_API_KEY` | Your CoinGecko Demo/Pro API Key | **Optional** |
 
-## Deploy on Vercel
+### Deploy on Vercel
+The easiest way to deploy is using the [Vercel Platform](https://vercel.com/new).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push your code to GitHub.
+2. Import the repository into Vercel.
+3. (Optional) Add your `NEXT_PUBLIC_COINGECKO_API_KEY` in the Environment Variables section.
+4. Click **Deploy**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
